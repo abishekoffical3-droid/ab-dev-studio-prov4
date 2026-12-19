@@ -1,12 +1,19 @@
 const crypto = require("node:crypto");
 
+async function rawBody(req) {
+  if (Buffer.isBuffer(req.body)) return req.body;
+  if (typeof req.body === "string") return Buffer.from(req.body);
+  const chunks = [];
+  for await (const chunk of req) chunks.push(Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
 function safeEqual(a, b) {
   const left = Buffer.from(a || "");
   const right = Buffer.from(b || "");
   return left.length === right.length && crypto.timingSafeEqual(left, right);
 }
 
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
@@ -17,7 +24,8 @@ module.exports = async function handler(req, res) {
   if (!secret || !supabaseUrl || !serviceKey) {
     return res.status(503).json({ error: "Webhook integration is not configured" });
   }
-  const raw = Buffer.isBuffer(req.body) ? req.body : Buffer.from(JSON.stringify(req.body || {}));
+  let raw;
+  try { raw = await rawBody(req); } catch { return res.status(400).json({ error: "Unable to read request body" }); }
   const signature = req.headers["x-hub-signature-256"] || "";
   const expected = "sha256=" + crypto.createHmac("sha256", secret).update(raw).digest("hex");
   if (!safeEqual(signature, expected)) return res.status(401).json({ error: "Invalid webhook signature" });
@@ -70,4 +78,6 @@ module.exports = async function handler(req, res) {
     return res.status(502).json({ error: "Release sync failed" });
   }
   return res.status(200).json({ synced: true, repository: repository.name, tag: release.tag_name });
-};
+}
+module.exports = handler;
+module.exports.config = { api: { bodyParser: false } };
