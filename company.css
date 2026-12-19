@@ -1,0 +1,73 @@
+/* AB DEV STUDIO — crimson cinematic direction */
+:root{--ab-bg:#070506;--ab-panel:#12090b;--ab-purple:#ff2948;--ab-green:#ff3454;--ab-muted:#c0aeb2;--ab-line:rgba(255,75,95,.18)}
+body.ab-company{background:#070506!important;color:#fff!important}
+body.ab-company .header{background:rgba(8,3,5,.82);border-bottom-color:#ff29482b}
+body.ab-company .nav-link:hover,body.ab-company .nav-link.active{color:#ff3454}
+body.ab-company .hero-section{min-height:1120px;min-height:112svh;background:radial-gradient(ellipse at 78% 48%,#a9002638,transparent 38%),radial-gradient(ellipse at 17% 85%,#61001430,transparent 42%),linear-gradient(135deg,#080406,#100509 54%,#050405);padding-top:160px;padding-bottom:120px}
+body.ab-company .hero-section:before{background-image:linear-gradient(#ff43500c 1px,transparent 1px),linear-gradient(90deg,#ff43500c 1px,transparent 1px);background-size:84px 84px}
+body.ab-company .company-kicker,body.ab-company .capability .num,body.ab-company .process-step span{color:#ff5268}
+body.ab-company .text-gradient{background:linear-gradient(100deg,#fff 0%,#ffc0c8 28%,#ff2948 62%,#ff8056 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.ab-company .btn-primary{background:linear-gradient(110deg,#ff3153,#c90032);color:#fff;box-shadow:0 12px 40px #ff173d50}
+body.ab-company .btn-secondary{border-color:#ff53675c;background:#ff19300b}
+body.ab-company .hero-note:before{background:#ff3454}
+body.ab-company .orbit-scene{width:min(112%,790px);margin-left:-4%;aspect-ratio:1;filter:drop-shadow(0 0 55px #ff123b22)}
+body.ab-company .orbit-halo{width:94%;height:94%;background:radial-gradient(circle,#ff123b55 0,#a5002938 24%,#3b001c30 48%,transparent 72%);filter:blur(38px);animation:haloPulse 3.5s ease-in-out infinite}
+body.ab-company .orbit-core{width:46%;background:radial-gradient(ellipse at 31% 23%,#fff1e9 0,#ffb4a0 3%,#ff4c42 10%,#d90032 24%,#71001e 48%,#1a020c 72%,#050307 100%);box-shadow:inset -35px -30px 58px #080006,inset 12px 10px 35px #ffe2dc9c,0 0 35px #ff183f,0 0 95px #fa174cbd,0 0 190px #b5003c8c;animation:plasmaFloat 8s ease-in-out infinite;z-index:5}
+body.ab-company .orbit-core:before{inset:-7%;border:1px solid #ff9cae77;box-shadow:inset 0 0 45px #ff345480,0 0 32px #ff264d99;background:radial-gradient(circle at 35% 30%,#ffb2a022,transparent 55%)}
+body.ab-company .orbit-core:after{content:"AB";font-size:clamp(30px,5vw,56px);text-shadow:0 0 14px #fff,0 0 38px #ff234b}
+body.ab-company .orbit-ring{width:115%;height:43%;border:2px solid #ff536b9c;box-shadow:0 0 10px #ff214d,0 0 35px #ff214d70,inset 0 0 22px #ff214d30;transform:rotate(-28deg) rotateX(66deg);z-index:6}
+body.ab-company .orbit-ring.ring-two{width:130%;height:57%;border:1px solid #ffb1a2b0;box-shadow:0 0 22px #ff4b55aa;transform:rotate(54deg) rotateX(70deg);animation:orbitSpinRed 13s linear infinite}
+body.ab-company .orbit-ring.ring-three{width:91%;height:135%;border:1px solid #ff3b5c88;box-shadow:0 0 25px #ff1c4d55;transform:rotate(65deg) rotateY(70deg);animation:orbitSpinRed 19s linear infinite reverse}
+body.ab-company .orbit-scene:before,body.ab-company .orbit-scene:after{content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none}
+body.ab-company .orbit-scene:before{background:repeating-conic-gradient(from 0deg,transparent 0deg 2deg,#ff355b90 2.15deg 2.35deg,transparent 2.6deg 5deg);mask:radial-gradient(circle,transparent 58%,#000 59%,#000 60%,transparent 61%);opacity:.8;animation:orbitSpinRed 80s linear infinite}
+body.ab-company .orbit-scene:after{inset:0;background:radial-gradient(circle at 50% 50%,transparent 45%,#ff15331a 66%,transparent 72%);filter:blur(8px)}
+body.ab-company .orbit-satellite{width:17px;height:17px;background:#fff0e9;box-shadow:0 0 10px #fff,0 0 25px #ff234b,0 0 48px #ff234b;top:20%;left:13%;animation:satelliteRed 8s linear infinite}
+body.ab-company .orbit-satellite.purple{width:12px;height:12px;background:#ff5268;box-shadow:0 0 14px #ff5268,0 0 40px #ff1b46;animation-duration:11s}
+body.ab-company .orbit-caption{border-color:#ff53674d;background:#14060bdc;box-shadow:0 15px 55px #000b,0 0 22px #ff214d1b}
+body.ab-company .orbit-caption b{color:#ff6278}
+body.ab-company .company-section{padding:145px 0}
+body.ab-company .company-section:nth-of-type(even){background:linear-gradient(180deg,#0c0608 0%,#10070a 50%,#080506 100%);border-top:1px solid #ff3d5212;border-bottom:1px solid #ff3d5212}
+body.ab-company .company-card{background:linear-gradient(145deg,#1a0c11,#0b0609);border-color:#ff40501f}
+body.ab-company .company-card:hover{border-color:#ff4050a8;box-shadow:0 25px 75px #0009,0 0 35px #ff19351c}
+body.ab-company .company-priya{background:radial-gradient(ellipse at 20% 50%,#ff173d2b,transparent 55%),linear-gradient(120deg,#1a0a10,#090507);border-color:#ff40505c}
+body.ab-company .company-priya img{filter:drop-shadow(0 25px 55px #ff174a40)}
+body.ab-company .company-founder img{border-color:#ff52684a;box-shadow:0 25px 70px #0009,0 0 40px #ff193522}
+body.ab-company .company-repo,body.ab-company .capability{background:#11090d;border-color:#ff40502b}
+body.ab-company .company-link{color:#ff6278}
+body.ab-company .company-cta{border-color:#ff40505c;background:radial-gradient(ellipse at 90% 10%,#ff173d35,transparent 42%),linear-gradient(120deg,#1a0a10,#090507)}
+body.ab-company .company-footer{border-top-color:#ff40502b}
+@keyframes plasmaFloat{0%,100%{transform:translate3d(0,-9px,0) rotate(-5deg) scale(1)}50%{transform:translate3d(0,12px,0) rotate(6deg) scale(1.035)}}
+@keyframes orbitSpinRed{to{transform:rotate(415deg) rotateX(70deg)}}
+@keyframes satelliteRed{0%{transform:rotate(0deg) translateX(145px) rotate(0deg)}100%{transform:rotate(360deg) translateX(145px) rotate(-360deg)}}
+@media(max-width:900px){body.ab-company .orbit-scene{width:min(96vw,650px);margin:0 auto}}
+@media(max-width:650px){body.ab-company .hero-section{min-height:0;padding:135px 0 60px}body.ab-company .orbit-scene{width:95vw;margin:0 auto}body.ab-company .company-section{padding:90px 0}}
+
+/* RED EDITION — brighter, deeper and more cinematic */
+body.ab-company{background:#170008!important;color:#fff!important}
+body.ab-company .hero-section{background:radial-gradient(ellipse at 74% 48%,#ff174d88 0,transparent 38%),radial-gradient(ellipse at 8% 80%,#a8002f88 0,transparent 45%),linear-gradient(125deg,#4b0014 0%,#a9002d 38%,#650019 72%,#24000b 100%)!important}
+body.ab-company .hero-section:before{background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px)!important;background-size:76px 76px}
+body.ab-company .company-section{background:linear-gradient(145deg,#2a000c 0%,#510014 48%,#26000b 100%)!important;border-top:1px solid #ff667d2b;border-bottom:1px solid #ff667d20}
+body.ab-company .company-section:nth-of-type(even){background:radial-gradient(ellipse at 80% 10%,#e0003c66,transparent 45%),linear-gradient(135deg,#72001f 0%,#39000f 60%,#210009 100%)!important}
+body.ab-company .company-card,body.ab-company .company-repo,body.ab-company .capability{background:linear-gradient(145deg,#7d0928 0%,#420014 60%,#27000c 100%)!important;border-color:#ff718a66!important;box-shadow:0 18px 55px #16000666}
+body.ab-company .company-card:hover{background:linear-gradient(145deg,#a30b35,#520018)!important;box-shadow:0 24px 70px #ff174533!important}
+body.ab-company .company-priya,body.ab-company .company-cta{background:radial-gradient(ellipse at 15% 50%,#ff335d66,transparent 55%),linear-gradient(120deg,#830024,#35000f)!important;border-color:#ff8ba0a0!important}
+body.ab-company .company-founder img{border:2px solid #ff718a!important}
+body.ab-company .company-muted,body.ab-company .company-card p,body.ab-company .capability p,body.ab-company .process-step p{color:#f2dce2!important}
+body.ab-company .company-link{color:#fff!important;text-decoration:underline;text-decoration-color:#ff7b92;text-underline-offset:5px}
+body.ab-company .hero-title .text-gradient,body.ab-company .company-heading .text-gradient{background:linear-gradient(100deg,#fff 0%,#ffdce4 28%,#ff8da3 62%,#fff 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+body.ab-company .orbit-scene{width:min(125%,900px)!important;margin-left:-9%!important;filter:drop-shadow(0 0 75px #ff003f77)!important}
+body.ab-company .orbit-halo{width:100%!important;height:100%!important;background:radial-gradient(circle,#ff426b99 0,#ff123f66 22%,#d0003e40 46%,transparent 72%)!important;filter:blur(34px)!important}
+body.ab-company .orbit-core{width:49%!important;background:radial-gradient(circle at 29% 24%,#fff 0,#ffc3c8 3%,#ff526b 9%,#e90042 25%,#a30032 47%,#3c0018 73%,#100007 100%)!important;box-shadow:inset -35px -30px 60px #130008,inset 14px 12px 36px #fff9,0 0 45px #ff244f,0 0 120px #ff174f,0 0 230px #e9004b!important}
+body.ab-company .orbit-core:before{inset:-5%!important;border:0!important;background:conic-gradient(from 0deg,transparent 0 18%,#ffb4c0 21%,#8f0028 26%,transparent 33% 48%,#fff0f3 52%,#ff345f 58%,transparent 66% 80%,#ff8ca2 85%,transparent 92%)!important;mask:radial-gradient(circle,transparent 52%,#000 54%,#000 57%,transparent 60%)!important;animation:orbSurface 9s linear infinite!important;box-shadow:0 0 25px #ff365f!important}
+body.ab-company .orbit-core:after{content:"AB"!important;color:#fff!important;text-shadow:0 0 20px #fff,0 0 55px #ff174f!important}
+body.ab-company .orbit-ring{border-color:#fff1f5!important;box-shadow:0 0 15px #fff,0 0 45px #ff164c,inset 0 0 25px #ff315f!important;border-width:2px!important}
+body.ab-company .orbit-ring.ring-two{border-color:#ffb4c3!important;animation:orbitSpinRed 8s linear infinite!important}
+body.ab-company .orbit-ring.ring-three{border-color:#ff5579!important;animation:orbitSpinRed 12s linear infinite reverse!important}
+body.ab-company .orbit-satellite{animation-duration:5s!important}
+body.ab-company .orbit-caption{background:#4b001de8!important;border-color:#ffb1c166!important}
+body.ab-company .company-kicker,body.ab-company .company-link,body.ab-company .capability .num,body.ab-company .process-step span{color:#ffc1ce!important}
+body.ab-company .btn-primary{background:linear-gradient(110deg,#fff,#ffd5de 45%,#ff718b)!important;color:#79001f!important;box-shadow:0 12px 50px #ff174f88!important}
+body.ab-company .btn-secondary{background:#390012aa!important;border-color:#ffc0ce!important}
+body.ab-company .company-footer{background:#1c0009!important;color:#f3dce2!important;border-color:#ff718a55!important}
+@keyframes orbSurface{to{transform:rotate(360deg)}}
+@media(max-width:900px){body.ab-company .orbit-scene{width:min(100%,700px)!important;margin:0 auto!important}}
