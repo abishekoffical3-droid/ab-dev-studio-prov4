@@ -1,0 +1,45 @@
+name: Repository quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "upgrade/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check JavaScript
+        run: |
+          find assets/js api -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+          node --check main.js
+          node --check auth.js
+          node --check service.js
+      - name: Verify critical platform files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          required = [
+              "index.html", "about.html", "projects.html", "services.html",
+              "skills.html", "contact.html", "auth.html", "dashboard.html",
+              "admin.html", "releases.html", "service.html",
+              "assets/js/company-home.js", "assets/js/company-pages.js",
+              "assets/js/supabase-auth.js", "assets/js/dashboard-session.js",
+              "api/admin-overview.js", "api/github-webhook.js",
+              "supabase/schema.sql", "docs/PRODUCTION-SETUP.md",
+          ]
+          missing = [name for name in required if not Path(name).is_file()]
+          if missing:
+              raise SystemExit("Missing required files: " + ", ".join(missing))
+          print(f"Verified {len(required)} required platform files.")
+          PY
