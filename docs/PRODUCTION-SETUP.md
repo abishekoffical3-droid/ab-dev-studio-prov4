@@ -41,5 +41,5 @@ Only an authorized project owner should run this statement. Never accept an admi
 
 ## Current limitations
 - This repository does not contain your Google OAuth credentials, Supabase project keys, Vercel environment variables, or webhook secret.
-- The supplied CEO portrait from the earlier conversation is not available as a file in this repository session; the current existing profile image remains in use until the owner uploads the intended portrait.
+- The homepage and About page currently use the existing `assets/images/profile.jpg` portrait. Confirm it is the intended CEO image before production launch; the `profile.png` asset is also retained in the repository.
 - Do not merge this draft PR or advertise authentication/admin/release webhooks as live until the configuration and end-to-end tests pass.
