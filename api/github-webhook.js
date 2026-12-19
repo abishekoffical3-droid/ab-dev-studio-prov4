@@ -4,7 +4,7 @@ async function rawBody(req) {
   if (Buffer.isBuffer(req.body)) return req.body;
   if (typeof req.body === "string") return Buffer.from(req.body);
   const chunks = [];
-  for await (const chunk of req) chunks.push(Buffer.from(chunk));
+  for await (const chunk of req) {\n    const part = Buffer.from(chunk);\n    if (chunks.reduce((n, item) => n + item.length, 0) + part.length > 1024 * 1024) throw new Error("Payload too large");\n    chunks.push(part);\n  }
   return Buffer.concat(chunks);
 }
 function safeEqual(a, b) {
@@ -37,7 +37,7 @@ async function handler(req, res) {
   const action = payload.action;
   const release = payload.release;
   const repository = payload.repository;
-  if (!release || !repository || repository.owner?.login !== "abishekoffical3-droid") {
+  if (!release || !repository || repository.full_name?.split("/")[0] !== "abishekoffical3-droid") {
     return res.status(202).json({ ignored: true, reason: "Repository not allowed" });
   }
   if (!["published", "released", "prereleased", "edited"].includes(action)) {
