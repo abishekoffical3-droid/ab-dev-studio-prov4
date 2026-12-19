@@ -4,7 +4,11 @@ async function rawBody(req) {
   if (Buffer.isBuffer(req.body)) return req.body;
   if (typeof req.body === "string") return Buffer.from(req.body);
   const chunks = [];
-  for await (const chunk of req) {\n    const part = Buffer.from(chunk);\n    if (chunks.reduce((n, item) => n + item.length, 0) + part.length > 1024 * 1024) throw new Error("Payload too large");\n    chunks.push(part);\n  }
+  for await (const chunk of req) {
+    const part = Buffer.from(chunk);
+    if (chunks.reduce((n, item) => n + item.length, 0) + part.length > 1024 * 1024) throw new Error("Payload too large");
+    chunks.push(part);
+  }
   return Buffer.concat(chunks);
 }
 function safeEqual(a, b) {
