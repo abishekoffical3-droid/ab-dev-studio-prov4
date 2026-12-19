@@ -1,1 +1,10 @@
-document.addEventListener('DOMContentLoaded',()=>{const u=ABAuth.current();if(!u){location.href='auth.html';return}const form=document.getElementById('serviceForm'),msg=document.getElementById('serviceMessage');if(u.freeUsed){form.innerHTML='<p class="auth-message">Your one free service has already been used.</p><a class="btn btn-secondary" href="dashboard.html">Back to Dashboard</a>';return}form.onsubmit=e=>{e.preventDefault();const users=JSON.parse(localStorage.getItem('ab_dev_users_v1')||'{}');if(!users[u.email])return;users[u.email].freeUsed=true;users[u.email].service={type:document.getElementById('serviceType').value,note:document.getElementById('serviceNote').value,claimedAt:new Date().toISOString()};localStorage.setItem('ab_dev_users_v1',JSON.stringify(users));msg.textContent='Free service claimed successfully!';form.querySelector('button').disabled=true;setTimeout(()=>location.href='dashboard.html',900)}});
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("serviceForm");
+  const msg = document.getElementById("serviceMessage");
+  if (form) {
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (msg) msg.textContent = "Service requests are temporarily unavailable while secure account and database setup is completed. Please use the Contact page.";
+    });
+  }
+});
