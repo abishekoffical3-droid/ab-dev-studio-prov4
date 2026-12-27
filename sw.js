@@ -3,7 +3,7 @@ self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
 self.addEventListener("push",event=>{
  let data={title:"AB DEV STUDIO",body:"You have a new update.",url:"/"};
  try{if(event.data)data={...data,...event.data.json()};}catch(_){}
- event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:"/favicon.ico",badge:"/favicon.ico",data:{url:data.url||"/"},tag:"ab-dev-studio-update"}));
+ event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:"/favicon.ico",badge:"/favicon.ico",image:data.image||undefined,data:{url:data.url||"/"},tag:"ab-dev-studio-update"}));
 });
 self.addEventListener("notificationclick",event=>{
  event.notification.close();
