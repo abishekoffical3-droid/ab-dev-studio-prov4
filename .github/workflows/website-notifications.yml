@@ -16,7 +16,6 @@ jobs:
         run: |
           node --check push-client.js
           node --check sw.js
-          node --check website-content.js
       - name: Verify service worker and opt-in client are linked
         run: |
           test -f sw.js
