@@ -34,6 +34,7 @@
    const title=document.createElement("strong");title.textContent=announcement.title+" — ";
    const body=document.createElement("span");body.textContent=announcement.body;
    banner.append(title,body);
+   if(announcement.image_url){const imageUrl=new URL(announcement.image_url,location.origin);if(imageUrl.protocol==="https:"){const image=document.createElement("img");image.src=imageUrl.href;image.alt="";image.loading="lazy";image.style.cssText="display:block;max-width:180px;max-height:72px;object-fit:cover;margin:8px auto 0;border-radius:8px";banner.append(image);}}
    if(announcement.action_url){const link=document.createElement("a");const url=new URL(announcement.action_url,location.origin);if(url.origin===location.origin||url.protocol==="https:"){link.href=url.href;link.textContent=" Learn more";link.style.cssText="color:#ff765d;margin-left:8px";banner.append(link);}}
    const close=document.createElement("button");close.textContent="×";close.setAttribute("aria-label","Dismiss announcement");close.style.cssText="position:absolute;right:14px;top:6px;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer";close.onclick=()=>banner.remove();banner.append(close);
    document.body.prepend(banner);
