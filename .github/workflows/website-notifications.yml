@@ -1,9 +1,13 @@
 name: Website notification integration checks
+
+concurrency:
+  group: website-notifications-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 on:
-  push:
-    branches: ["feature/control-hub-content-push"]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 jobs:
   static-check:
     runs-on: ubuntu-latest
