@@ -1,0 +1,31 @@
+name: Website notification integration checks
+
+concurrency:
+  group: website-notifications-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate JavaScript syntax
+        run: |
+          node --check push-client.js
+          node --check sw.js
+      - name: Verify service worker and opt-in client are linked
+        run: |
+          test -f sw.js
+          grep -q 'register("/sw.js")' push-client.js
+          grep -q '/push-client.js' index.html
+          grep -q 'data-content-key="hero.headline"' index.html
+          grep -q 'data-content-key="hero.subtitle"' index.html
+          grep -q 'data-content-key="home.services.web.description"' index.html
+          grep -q 'data-content-key="home.cta.heading"' index.html
